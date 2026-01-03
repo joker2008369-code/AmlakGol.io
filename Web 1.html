@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بنگاه آنلاین گلستان</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <style>
+    body { font-family: 'Vazirmatn', sans-serif; background: #f8fafc; }
+    .ad-card { border-radius: 20px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: all 0.4s ease; }
+    .ad-card:hover { transform: translateY(-12px); box-shadow: 0 12px 32px rgba(0,0,0,0.15); }
+    .btn { border-radius: 9999px; padding: 10px 24px; font-weight: 600; transition: all 0.3s; }
+    .btn-primary { background: linear-gradient(45deg, #3b82f6, #8b5cf6); color: white; }
+    .btn-primary:hover { transform: scale(1.05); }
+    .header { background: linear-gradient(135deg, #1e3a8a, #3b82f6); }
+    .filter-box { border-radius: 16px; background: white; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    .hidden { display: none; }
+  </style>
+</head>
+<body class="text-gray-800">
+
+<header class="header text-white py-4 fixed w-full z-50 shadow-xl">
+  <div class="container mx-auto px-6 flex justify-between items-center">
+    <h1 class="text-3xl font-bold">بنگاه آنلاین گلستان</h1>
+    <div class="flex items-center gap-4">
+      <input type="text" id="searchInput" placeholder="جستجو..." class="px-6 py-3 rounded-full bg-white/20 backdrop-blur text-white placeholder-white/70" oninput="filterAds()">
+      <button id="themeBtn" class="btn bg-white/20 backdrop-blur">🌙/☀️</button>
+      <button onclick="showSection('profile')" class="btn bg-white/20 backdrop-blur">پروفایل</button>
+      <button onclick="showSection('addAd')" class="btn btn-primary">ثبت آگهی</button>
+      <button onclick="showSection('addAdvt')" class="btn bg-white/20 backdrop-blur">ثبت تبلیغ</button>
+      <button onclick="showSection('admin')" class="btn bg-white/20 backdrop-blur">ادمین</button>
+      <button id="menuBtn" class="lg:hidden text-3xl">☰</button>
+    </div>
+  </div>
+</header>
+
+<main class="pt-32 container mx-auto px-6">
+  <div class="flex flex-col lg:flex-row gap-8">
+    <!-- Filters -->
+    <aside class="lg:w-1/4 filter-box p-6" data-aos="fade-right">
+      <h2 class="text-2xl font-bold mb-6">فیلترها</h2>
+      <!-- فیلترها مثل قبل -->
+      <select id="typeFilter" onchange="filterAds()" class="w-full p-3 mb-4 border rounded-xl">
+        <!-- گزینه‌ها -->
+      </select>
+      <!-- بقیه فیلترها -->
+    </aside>
+
+    <!-- Ads Grid -->
+    <section class="lg:w-3/4">
+      <div id="list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- نمونه آگهی‌ها برای تست -->
+        <div class="ad-card bg-white" data-aos="fade-up">
+          <img src="https://via.placeholder.com/600x400?text=خانه+ویلایی+گرگان" class="w-full h-64 object-cover">
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-2">خانه ویلایی در گرگان</h3>
+            <p class="text-green-600 text-2xl font-bold mb-4">1,500,000,000 تومان</p>
+            <p class="text-gray-600">۳۰۰ متر زمین، ۴ اتاق، حیاط بزرگ</p>
+          </div>
+        </div>
+        <!-- چند تا دیگه اضافه کن اگر خواستی -->
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+  AOS.init({ duration: 800 });
+  // توابع filterAds, showSection, etc. رو از کد قبلی کپی کن
+  // نمونه داده
+  let ads = [ /* آگهی‌های نمونه */ ];
+  render(ads); // تابع render کارت‌ها رو با کلاس ad-card بنویس
+</script>
+
+</body>
+</html>
